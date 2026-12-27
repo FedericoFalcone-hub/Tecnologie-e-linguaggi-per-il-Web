@@ -688,12 +688,21 @@ app.get('/ristorante/:id/menu', async (req, res) => {
                                     then: 2
                                 },
                                 {
-                                    case: {$eq: ["$categoria", "Secondi"]},
+                                    case: {$eq: ["$categoria", "Pasta"]},
                                     then: 3
                                 },
                                 {
-                                    case: {$eq: ["$categoria", "Dessert"]},
+                                    case: {$eq: ["$categoria", "Pizza"]},
+                                    then: 4
+                                },
+
+                                {
+                                    case: {$eq: ["$categoria", "Secondi"]},
                                     then: 5
+                                },
+                                {
+                                    case: {$eq: ["$categoria", "Dessert"]},
+                                    then: 6
                                 }
                             ],
                             default: 4
@@ -1651,7 +1660,7 @@ app.post('/user/consumaCodice', async (req, res) => {
             });
             return res.status(400).json({
                 error: esistente
-                    ? `Il codice vale solo per la categoria ${esistente.categoria}`
+                    ? `Il codice vale solo per la categoria ${esistente.categoria[0].toLowerCase() + esistente.categoria.slice(1)}`
                     : "Codice non valido o già utilizzato"
             });
         }

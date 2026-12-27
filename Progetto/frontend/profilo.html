@@ -391,6 +391,11 @@
         fetch(`http://localhost:3005/user/${utente._id}/password?api_key=${API_KEY}`, options)
             .then(response => response.json())
             .then(result => aggiornaPassword(result))
+
+        document.getElementById('password-attuale').value = '';
+        document.getElementById('password').value = '';
+        document.getElementById('password-conferma').value = '';
+        document.activeElement.blur();
     });
 
     let carte = [];

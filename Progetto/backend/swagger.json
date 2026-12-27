@@ -11,7 +11,7 @@
     }
   ],
   "paths": {
-    "/user": {
+    "/user/register": {
       "post": {
         "description": "Crea un nuovo utente",
         "parameters": [
@@ -290,12 +290,12 @@
         }
       }
     },
-    "/user/{id}/ristorante": {
+    "/user/{userId}/ristorante": {
       "post": {
         "description": "Registra un ristorante per un utente",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -326,6 +326,9 @@
           "404": {
             "description": "Not Found"
           },
+          "409": {
+            "description": "Conflict"
+          },
           "500": {
             "description": "Internal Server Error"
           }
@@ -336,6 +339,9 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "tipoCucina": {
+                    "example": "any"
+                  },
                   "nomeRistorante": {
                     "example": "any"
                   },
@@ -370,7 +376,7 @@
         "description": "Recupera il ristorante di un utente",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -404,7 +410,7 @@
         "description": "Aggiorna i dati del ristorante di un utente",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -471,6 +477,9 @@
                   },
                   "provincia": {
                     "example": "any"
+                  },
+                  "tipoCucina": {
+                    "example": "any"
                   }
                 }
               }
@@ -482,7 +491,7 @@
         "description": "elimina ristorante di un utente",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -513,12 +522,12 @@
         }
       }
     },
-    "/user/{id}/ristorante/logo": {
+    "/user/{userId}/ristorante/logo": {
       "put": {
         "description": "Aggiorna il logo del ristorante di un utente",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -613,56 +622,21 @@
           "200": {
             "description": "OK"
           },
+          "404": {
+            "description": "Not Found"
+          },
           "500": {
             "description": "Internal Server Error"
           }
         }
-      },
-      "delete": {
-        "description": "Rimuove un prodotto dal menu del ristorante dell'utente",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "example": "any"
-                  }
-                }
-              }
-            }
-          }
-        }
       }
     },
-    "/ristorante/{id}/menu/catalogo": {
+    "/ristorante/{userId}/menu/catalogo": {
       "post": {
         "description": "Aggiunge un prodotto presente nel catalogo al menu del ristorante dell'utente",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -703,6 +677,46 @@
         }
       }
     },
+    "/ristorante/{userId}/menu": {
+      "delete": {
+        "description": "Rimuove un prodotto dal menu del ristorante dell'utente",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/categorie": {
       "get": {
         "description": "",
@@ -713,12 +727,12 @@
         }
       }
     },
-    "/ristorante/{id_user}/menu/{id_prodotto}": {
+    "/ristorante/{userId}/menu/{id_prodotto}": {
       "put": {
         "description": "Aggiorna i dati di un prodotto nel menu del ristorante dell'utente",
         "parameters": [
           {
-            "name": "id_user",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -779,12 +793,12 @@
         }
       }
     },
-    "/ristorante/{id_user}/menu/personalizzato": {
+    "/ristorante/{userId}/menu/personalizzato": {
       "post": {
         "description": "Aggiunge un prodotto personalizzato al menu del ristorante dell'utente",
         "parameters": [
           {
-            "name": "id_user",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -849,7 +863,7 @@
     },
     "/search/{query}": {
       "get": {
-        "description": "Cerca prodotti raggruppati per ristorante, o ristoranti stessi",
+        "description": "Cerca prodotti raggruppati per ristorante, o ristoranti per nome o tipo di cucina",
         "parameters": [
           {
             "name": "query",
@@ -970,7 +984,7 @@
         }
       }
     },
-    "/user/{id}/carta-pagamento": {
+    "/user/{id}/carte-pagamento": {
       "post": {
         "description": "Aggiunge una carta di pagamento all'utente",
         "parameters": [
@@ -1027,14 +1041,53 @@
             }
           }
         }
-      }
-    },
-    "/user/{id}/carte-pagamento": {
+      },
       "get": {
         "description": "",
         "parameters": [
           {
             "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api_key",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/user/{id}/carte-pagamento/{idCarta}": {
+      "delete": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idCarta",
             "in": "path",
             "required": true,
             "schema": {
@@ -1165,12 +1218,12 @@
         }
       }
     },
-    "/user/{id}/ristorante/ordini": {
+    "/user/{userId}/ristorante/ordini": {
       "get": {
         "description": "",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -1192,12 +1245,12 @@
         }
       }
     },
-    "/user/{id}/ristorante/ordini/{numeroOrdine}/stato/aggiorna": {
+    "/user/{userId}/ristorante/ordini/{numeroOrdine}/stato/aggiorna": {
       "put": {
         "description": "Aggiorna lo stato di un ordine del ristorante del ristoratore",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -1239,12 +1292,12 @@
         }
       }
     },
-    "/user/{id}/ristorante/ordini/{numeroOrdine}/stato/annulla": {
+    "/user/{userId}/ristorante/ordini/{numeroOrdine}/stato/annulla": {
       "put": {
         "description": "Annulla un ordine del ristorante del ristoratore",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -1369,6 +1422,53 @@
         }
       }
     },
+    "/user/{id}/ordini/{numeroOrdine}/annulla": {
+      "put": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numeroOrdine",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api_key",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
     "/user/{id}/offerte": {
       "get": {
         "description": "Codici sconto sbloccati dall'utente (solo con preferenze accettate)",
@@ -1459,12 +1559,12 @@
         }
       }
     },
-    "/user/{id}/ristorante/statistiche/mensili": {
+    "/user/{userId}/ristorante/statistiche": {
       "get": {
-        "description": "Recupera le statistiche mensili di un anno specifico (passare ?anno=2026)",
+        "description": "Recupera le statistiche mensili e il resoconto totale di un anno specifico (?anno=2026)",
         "parameters": [
           {
-            "name": "id",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
@@ -1501,6 +1601,62 @@
           },
           "500": {
             "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ristoranti": {
+      "get": {
+        "description": "Restituisce tutti i ristoranti",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ristorante/{userId}/trasferisci": {
+      "post": {
+        "description": "Trasferisce la proprietà di un ristorante a un altro utente",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
           }
         }
       }

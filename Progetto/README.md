@@ -615,3 +615,7 @@ PUT /user/:id/consumaCodice
 ```
 
 ![Offerte](./images/offerte.png)
+
+# Informazioni
+
+Tutti gli utenti nel db sono salvati con la password ```nomecognome```. 

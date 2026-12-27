@@ -204,7 +204,6 @@
     function renderGrafico(mesi) {
         const colore = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() || '#ff7a1a';
         if (grafico) grafico.destroy();
-
         grafico = new Chart(document.getElementById('grafico'), {
             type: 'bar',
             data: {
